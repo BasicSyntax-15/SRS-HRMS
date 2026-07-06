@@ -1,0 +1,43 @@
+sequenceDiagram
+    actor Employee
+    actor Manager
+    participant FE_E as TimesheetForm.jsx
+    participant FE_M as ManagerTimesheetManagement.jsx
+    participant API as Spring Boot API
+    participant SVC as TimesheetService
+    participant NOTIF as TimesheetsNotificationService
+    participant DB as MySQL
+
+    Employee->>FE_E: Select week and add projects and tasks and hours
+    FE_E->>API: GET /projects/employee with empId
+    API->>DB: SELECT projects JOIN assignments WHERE emp_id
+    DB-->>API: projects list
+    API-->>FE_E: Projects list
+
+    Employee->>FE_E: Click Submit
+    FE_E->>API: POST /timesheets with employeeId weekStart weekEnd projects array with tasks and hours
+    API->>SVC: createTimesheet(dto)
+    SVC->>DB: INSERT INTO timesheets with status SUBMITTED
+    SVC->>DB: INSERT INTO project_entry for each project
+    SVC->>DB: INSERT INTO task_entry for each task
+    SVC->>NOTIF: recordSubmission(timesheetId)
+    NOTIF->>DB: INSERT INTO timesheets_notifications
+    DB-->>API: saved Timesheets
+    API-->>FE_E: 201 Created
+    FE_E-->>Employee: Timesheet submitted successfully
+
+    Manager->>FE_M: Open team timesheets
+    FE_M->>API: GET /timesheets/manager with managerId
+    API->>DB: SELECT timesheets WHERE employee_id IN assignments where project manager_id matches
+    DB-->>API: Timesheets list
+    API-->>FE_M: Timesheets list
+
+    Manager->>FE_M: View detail and click Approve project
+    FE_M->>API: PUT /timesheets with timesheetId and projectEntryId and approve
+    API->>SVC: approveProjectEntry(tsId, peId)
+    SVC->>DB: UPDATE project_entry SET status APPROVED WHERE id
+    SVC->>SVC: checkIfAllProjectsApproved(tsId)
+    alt All projects approved
+        SVC->>DB: UPDATE timesheets SET status APPROVED
+    end
+    API-->>FE_M: 200 OK

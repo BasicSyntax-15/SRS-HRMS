@@ -1,0 +1,364 @@
+erDiagram
+
+    ourusers {
+        INT id PK
+        STRING email UK
+        STRING name
+        STRING password
+        STRING city
+        STRING emp_id UK
+        STRING blacklisted_token
+        INT employee_id FK
+        BOOLEAN is_non_blocked
+    }
+
+    role {
+        LONG role_id PK
+        STRING role_name UK
+        STRING description
+    }
+
+    user_roles {
+        INT user_id FK
+        LONG role_id FK
+    }
+
+    action {
+        LONG action_id PK
+        STRING action_name UK
+        STRING alias
+        STRING description
+    }
+
+    role_action_mapping {
+        LONG role_id FK
+        LONG action_id FK
+    }
+
+    user_action_mapping {
+        LONG mapping_id PK
+        INT user_id FK
+        LONG role_id FK
+        LONG action_id FK
+    }
+
+    employee {
+        LONG id PK
+        LONG personal_id FK
+        LONG identification_id FK
+        LONG work_id FK
+        LONG contact_id FK
+        LONG report_id FK
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    personal {
+        LONG id PK
+        STRING emp_id UK
+        STRING first_name
+        STRING middle_name
+        STRING last_name
+        DATE date_of_birth
+        STRING gender
+        STRING marital_status
+        STRING nationality
+        STRING ethnicity
+        STRING employment_status
+    }
+
+    identification {
+        LONG id PK
+    }
+
+    work {
+        LONG id PK
+        STRING department
+        STRING job_title
+        STRING pay_grade
+        DATE doj
+        DATE termination_date
+        STRING workstation_id
+        STRING time_zone
+        STRING shift_start_time
+        STRING shift_end_time
+    }
+
+    contact {
+        LONG id PK
+    }
+
+    report {
+        LONG id PK
+    }
+
+    employee_document {
+        LONG id PK
+        LONG employee_id FK
+    }
+
+    password_reset_token {
+        LONG id PK
+    }
+
+    projects {
+        LONG id PK
+        STRING name
+        STRING category
+        DATE start_date
+        DATE end_date
+        STRING priority
+        DOUBLE budget
+        STRING description
+        STRING status
+        INT progress
+        STRING manager_id
+        STRING manager_name
+    }
+
+    tasks {
+        LONG id PK
+        STRING title
+        STRING description
+        LONG project_id FK
+        STRING assignee_id
+        DATE due_date
+        STRING priority
+        STRING status
+        INT estimated_hours
+    }
+
+    assignments {
+        LONG id PK
+        STRING emp_id
+        STRING emp_name
+        LONG project_id FK
+    }
+
+    timesheet {
+        LONG id PK
+        STRING timesheet_id UK
+        STRING emp_id
+        STRING emp_name
+        LONG project_id
+        LONG task_id
+        STRING project_name
+        STRING task_name
+        STRING time_category
+        STRING resource_plan
+        FLOAT monday_hours
+        FLOAT tuesday_hours
+        FLOAT wednesday_hours
+        FLOAT thursady_hours
+        FLOAT friday_hours
+        FLOAT saturday_hours
+        FLOAT sunday_hours
+        STRING comments
+        STRING status
+        DATETIME submitted_at
+        DATE week_start
+        DATE week_end
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    timesheets {
+        LONG id PK
+        STRING timesheet_id UK
+        DATE week_start_date
+        DATE week_end_date
+        STRING status
+        STRING employee_id
+        STRING employee_name
+        DATETIME created_at
+        DATETIME updated_at
+        DATETIME submitted_at
+    }
+
+    project_entry {
+        LONG id PK
+        LONG project_id
+        STRING project_name
+        STRING rejection_reason
+        STRING status
+        LONG timesheet_id FK
+    }
+
+    task_entry {
+        LONG id PK
+        LONG project_entry_id FK
+    }
+
+    attendance {
+        LONG id PK
+        STRING employee_id
+        STRING employee_name
+        DATETIME in_time
+        DATETIME out_time
+        STRING status
+        DATETIME created_at
+        DATETIME updated_at
+        BOOLEAN end_day
+    }
+
+    clock_session {
+        LONG id PK
+        LONG attendance_id FK
+    }
+
+    leave_request {
+        LONG id PK
+        STRING employee_id
+        STRING employee_name
+        STRING leave_type
+        LONG leave_type_id
+        DATE from_date
+        DATE to_date
+        STRING reason
+        STRING status
+        DATETIME created_at
+    }
+
+    leave_requests {
+        LONG id PK
+        STRING employee_id
+        STRING employee_name
+        DATE from_date
+        DATE to_date
+        BOOLEAN is_half_day
+        STRING half_day_period
+        STRING reason
+        STRING reporting_manager_status
+        STRING hr_status
+        DOUBLE total_days
+        STRING late_reason
+        DATETIME created_date
+        DATETIME reporting_manager_updated_at
+        DATETIME hr_updated_at
+        STRING reporting_manager_comment
+        STRING hr_comment
+        BOOLEAN leave_balance_deducted
+        BOOLEAN leave_balance_recredited
+        BOOLEAN lop_generated
+    }
+
+    leave_document {
+        LONG id PK
+        LONG leave_request_id FK
+    }
+
+    leave_manual_days {
+        LONG leave_request_id FK
+        LONG leave_type_id
+        FLOAT days_allocated
+    }
+
+    leave_selected_dates {
+        LONG leave_request_id FK
+        DATE selected_date
+    }
+
+    leave_request_lop {
+        LONG leave_request_id FK
+        LONG leave_type_id
+        FLOAT lop_days
+    }
+
+    leave_types {
+        LONG id PK
+        STRING name
+        STRING description
+        DOUBLE default_days
+        DATE start_date
+        DATE end_date
+        BOOLEAN leave_carried_forward
+        BOOLEAN apply_to_all_employees
+        DATETIME created_at
+        DATETIME updated_at
+    }
+
+    leave_type_employee_ids {
+        LONG leave_type_id FK
+        STRING employee_id
+    }
+
+    employee_leave_balances {
+        LONG id PK
+        STRING employee_id
+        STRING leave_type
+        LONG leave_type_id
+        FLOAT remaining_days
+    }
+
+    employee_monthly_lop {
+        LONG id PK
+    }
+
+    overtime_requests {
+        LONG id PK
+        STRING employee_id
+        STRING employee_name
+        STRING category
+        DATETIME start_time
+        DATETIME end_time
+        STRING project
+        STRING notes
+        STRING manager_status
+        STRING hr_status
+        DATETIME manager_updated_at
+        DATETIME hr_updated_at
+        DATETIME created_at
+        BOOLEAN comp_off_created
+        STRING manager_comment
+        STRING hr_comment
+        STRING manager_employee_id
+    }
+
+    holidays {
+        LONG id PK
+        STRING name
+        DATE date
+        STRING day
+    }
+
+    employee_reminders {
+        LONG id PK
+        BOOLEAN enabled
+        STRING day
+        STRING time
+        STRING level
+        DATETIME created_at
+        DATETIME updated_at
+        DATETIME last_executed_at
+    }
+
+    timesheets_notifications {
+        LONG id PK
+        LONG timesheet_id FK
+    }
+
+    ourusers ||--o{ user_roles : "has"
+    role ||--o{ user_roles : "assigned via"
+    role ||--o{ role_action_mapping : "has"
+    action ||--o{ role_action_mapping : "belongs to"
+    ourusers ||--o{ user_action_mapping : "direct mappings"
+    role ||--o{ user_action_mapping : "scoped to"
+    action ||--o{ user_action_mapping : "grants"
+    ourusers ||--|| employee : "linked to"
+    employee ||--|| personal : "has"
+    employee ||--|| identification : "has"
+    employee ||--|| work : "has"
+    employee ||--|| contact : "has"
+    employee ||--o| report : "has"
+    employee ||--o{ employee_document : "has"
+    projects ||--o{ assignments : "has"
+    projects ||--o{ tasks : "has"
+    timesheets ||--o{ project_entry : "contains"
+    project_entry ||--o{ task_entry : "contains"
+    timesheets ||--o{ timesheets_notifications : "triggers"
+    attendance ||--o{ clock_session : "has"
+    leave_requests ||--o| leave_document : "has"
+    leave_requests ||--o{ leave_manual_days : "allocates"
+    leave_requests ||--o{ leave_selected_dates : "selects"
+    leave_requests ||--o{ leave_request_lop : "accrues"
+    leave_types ||--o{ leave_type_employee_ids : "scoped to"

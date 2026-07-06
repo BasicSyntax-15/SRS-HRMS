@@ -1,0 +1,52 @@
+sequenceDiagram
+    actor User
+    participant FE as Frontend UI LoginPage
+    participant CTX as ContextProvider
+    participant API as Spring Boot API port 1010
+    participant SVC as UsersManagementService
+    participant JWT as JWTUtils
+    participant DB as MySQL hrmstestdb
+
+    User->>FE: Enter email + password, click Login
+    FE->>API: POST /auth/login with email and password
+    API->>SVC: login(req)
+    SVC->>DB: SELECT from ourusers WHERE email = ?
+    alt User not found
+        DB-->>SVC: null
+        SVC-->>API: 404 User not found
+        API-->>FE: statusCode 404 message Not found
+        FE-->>User: Show error toast
+    else User found
+        DB-->>SVC: OurUsers entity
+        SVC->>SVC: BCrypt.matches(rawPwd, hashedPwd)
+        alt Password mismatch
+            SVC-->>API: 401 Bad credentials
+            API-->>FE: statusCode 401
+            FE-->>User: Show Invalid credentials
+        else Auth success
+            SVC->>DB: SELECT roles and user_action_mapping WHERE user_id
+            DB-->>SVC: roles and actions list
+            SVC->>JWT: generateToken(user, roles, actions)
+            JWT-->>SVC: JWT string expires 24h
+            SVC-->>API: statusCode 200 token roles actions
+            API-->>FE: 200 OK with body
+            FE->>CTX: Store token in localStorage
+            CTX->>CTX: Decode JWT extract roles actions empId
+            alt Multiple roles
+                CTX->>FE: Navigate to /choose-role
+                FE-->>User: Show role selection screen
+                User->>FE: Select role
+                FE->>API: POST /auth/switch-role with role and Bearer token
+                API->>DB: SELECT user_action_mapping WHERE user_id AND role_id
+                DB-->>API: actionAliases list
+                API->>JWT: generateTokenForRole(user, role, actions)
+                JWT-->>API: Role-scoped JWT
+                API-->>FE: token activeRole actions list
+                FE->>CTX: Update token and activeRole and actions
+                CTX->>FE: Navigate to role dashboard
+            else Single role
+                CTX->>FE: Navigate to role dashboard
+            end
+            FE-->>User: Dashboard rendered
+        end
+    end

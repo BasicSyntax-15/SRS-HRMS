@@ -1,0 +1,112 @@
+erDiagram
+
+    ourusers {
+        INT id PK
+        STRING email UK
+        STRING name
+        STRING emp_id UK
+        INT employee_id FK
+    }
+
+    role {
+        LONG role_id PK
+        STRING role_name UK
+        STRING description
+    }
+
+    user_roles {
+        INT user_id FK
+        LONG role_id FK
+    }
+
+    employee {
+        LONG id PK
+        LONG personal_id FK
+        LONG work_id FK
+        DATETIME created_at
+    }
+
+    personal {
+        LONG id PK
+        STRING emp_id UK
+        STRING first_name
+        STRING last_name
+        STRING gender
+        STRING employment_status
+    }
+
+    work {
+        LONG id PK
+        STRING department
+        STRING job_title
+        DATE doj
+        STRING shift_start_time
+        STRING shift_end_time
+    }
+
+    attendance {
+        LONG id PK
+        STRING employee_id FK
+        DATE date
+        STRING status
+        DATETIME check_in_time
+        DATETIME check_out_time
+    }
+
+    timesheets {
+        LONG id PK
+        STRING employee_id FK
+        DATE week_start_date
+        DATE week_end_date
+        STRING status
+    }
+
+    project_entry {
+        LONG id PK
+        LONG timesheet_id FK
+        LONG project_id FK
+        STRING status
+    }
+
+    task_entry {
+        LONG id PK
+        LONG project_entry_id FK
+        LONG task_id FK
+        DOUBLE hours_spent
+    }
+
+    projects {
+        LONG id PK
+        STRING name
+        STRING description
+        STRING status
+    }
+
+    leave_requests {
+        LONG id PK
+        STRING employee_id FK
+        DATE from_date
+        DATE to_date
+        LONG leave_type_id FK
+        STRING status
+    }
+
+    employee_leave_balances {
+        LONG id PK
+        STRING employee_id FK
+        STRING leave_type
+        FLOAT remaining_days
+    }
+
+    ourusers ||--o{ user_roles : "has"
+    role ||--o{ user_roles : "assigned via"
+    ourusers ||--|| employee : "linked to"
+    employee ||--|| personal : "has"
+    employee ||--|| work : "has"
+    employee ||--o{ timesheets : "submits"
+    employee ||--o{ leave_requests : "requests"
+    employee ||--o{ attendance : "logs"
+    timesheets ||--o{ project_entry : "contains"
+    project_entry ||--o{ task_entry : "contains"
+    projects ||--o{ project_entry : "references"
+    leave_requests ||--o{ employee_leave_balances : "updates"

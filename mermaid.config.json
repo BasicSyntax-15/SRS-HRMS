@@ -1,0 +1,13 @@
+{
+  "theme": "default",
+  "themeVariables": {
+    "fontSize": "16px",
+    "fontFamily": "trebuchet ms, verdana, arial, sans-serif",
+    "primaryColor": "#1a73e8",
+    "primaryTextColor": "#fff",
+    "primaryBorderColor": "#1558b0",
+    "lineColor": "#333",
+    "secondaryColor": "#f0f4ff",
+    "tertiaryColor": "#e8f0fe"
+  }
+}

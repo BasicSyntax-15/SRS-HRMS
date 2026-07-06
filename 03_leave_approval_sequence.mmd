@@ -1,0 +1,54 @@
+sequenceDiagram
+    actor Employee
+    actor ReportingManager
+    actor HR
+    participant FE_E as Leave.jsx Employee
+    participant FE_M as LeaveRequest.jsx RM
+    participant FE_H as LeaveRequest.jsx HR
+    participant API as Spring Boot API
+    participant SVC as LeaveRequestsService
+    participant BAL as LeaveBalanceService
+    participant MAIL as MailService
+    participant DB as MySQL
+
+    Employee->>FE_E: Fill leave form and click Submit
+    FE_E->>API: POST /leave-requests with employeeId fromDate toDate leaveTypeId reason selectedDates
+    API->>SVC: createLeaveRequest(dto)
+    SVC->>DB: SELECT employee_leave_balances WHERE employee_id AND leave_type_id
+    DB-->>SVC: remainingDays
+    SVC->>DB: SELECT holidays WHERE date IN selectedDates
+    DB-->>SVC: publicHolidays list
+    SVC->>SVC: calculateTotalDays minus holidays
+    SVC->>DB: INSERT INTO leave_requests with status PENDING rm_status PENDING hr_status PENDING
+    SVC->>DB: INSERT INTO leave_selected_dates and leave_manual_days
+    SVC->>MAIL: sendLeaveRequestEmail to reportingManager
+    DB-->>API: saved LeaveRequest
+    API-->>FE_E: 201 Created
+    FE_E-->>Employee: Leave request submitted
+
+    ReportingManager->>FE_M: Open pending leave request
+    FE_M->>API: GET /leave-requests/pending/rm with rmId
+    API->>DB: SELECT from leave_requests WHERE rm_status PENDING and employee in rm team
+    DB-->>API: list
+    API-->>FE_M: LeaveRequests list
+    ReportingManager->>FE_M: Click Approve
+    FE_M->>API: PUT /leave-requests with id and rm-approve and comment
+    API->>SVC: rmApprove(id, comment)
+    SVC->>DB: UPDATE leave_requests SET reporting_manager_status APPROVED reporting_manager_updated_at now
+    SVC->>MAIL: sendApprovalEmail to HR
+    API-->>FE_M: 200 OK
+
+    HR->>FE_H: Open approved by RM requests
+    FE_H->>API: GET /leave-requests/pending/hr
+    HR->>FE_H: Click Final Approve
+    FE_H->>API: PUT /leave-requests with id and hr-approve and comment
+    API->>SVC: hrApprove(id, comment)
+    SVC->>DB: UPDATE leave_requests SET hr_status APPROVED leave_balance_deducted true
+    SVC->>BAL: deductLeaveBalance(employeeId, leaveTypeId, totalDays)
+    BAL->>DB: UPDATE employee_leave_balances SET remaining_days minus totalDays
+    alt Balance exhausted LOP generated
+        BAL->>DB: INSERT INTO employee_monthly_lop
+    end
+    SVC->>MAIL: sendFinalApprovalEmail to employee
+    API-->>FE_H: 200 OK
+    FE_H-->>HR: Leave approved

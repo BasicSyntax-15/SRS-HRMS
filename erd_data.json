@@ -1,0 +1,1471 @@
+{
+  "tables": [
+    {
+      "name": "ourusers",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INT",
+          "key": "PK"
+        },
+        {
+          "name": "email",
+          "type": "STRING",
+          "key": "UK"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "password",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "city",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "emp_id",
+          "type": "STRING",
+          "key": "UK"
+        },
+        {
+          "name": "blacklisted_token",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "employee_id",
+          "type": "INT",
+          "key": "FK"
+        },
+        {
+          "name": "is_non_blocked",
+          "type": "BOOLEAN",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "role",
+      "fields": [
+        {
+          "name": "role_id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "role_name",
+          "type": "STRING",
+          "key": "UK"
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "user_roles",
+      "fields": [
+        {
+          "name": "user_id",
+          "type": "INT",
+          "key": "FK"
+        },
+        {
+          "name": "role_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "action",
+      "fields": [
+        {
+          "name": "action_id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "action_name",
+          "type": "STRING",
+          "key": "UK"
+        },
+        {
+          "name": "alias",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "role_action_mapping",
+      "fields": [
+        {
+          "name": "role_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "action_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "user_action_mapping",
+      "fields": [
+        {
+          "name": "mapping_id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "user_id",
+          "type": "INT",
+          "key": "FK"
+        },
+        {
+          "name": "role_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "action_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "employee",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "personal_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "identification_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "work_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "contact_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "report_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "personal",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "emp_id",
+          "type": "STRING",
+          "key": "UK"
+        },
+        {
+          "name": "first_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "middle_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "last_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "date_of_birth",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "gender",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "marital_status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "nationality",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "ethnicity",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "employment_status",
+          "type": "STRING",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "identification",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        }
+      ]
+    },
+    {
+      "name": "work",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "department",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "job_title",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "pay_grade",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "doj",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "termination_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "workstation_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "time_zone",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "shift_start_time",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "shift_end_time",
+          "type": "STRING",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        }
+      ]
+    },
+    {
+      "name": "report",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        }
+      ]
+    },
+    {
+      "name": "employee_document",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "employee_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "password_reset_token",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "start_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "end_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "budget",
+          "type": "DOUBLE",
+          "key": ""
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "progress",
+          "type": "INT",
+          "key": ""
+        },
+        {
+          "name": "manager_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "manager_name",
+          "type": "STRING",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "tasks",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "title",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "project_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "assignee_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "due_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "priority",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "estimated_hours",
+          "type": "INT",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "assignments",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "emp_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "emp_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "project_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "timesheet",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "timesheet_id",
+          "type": "STRING",
+          "key": "UK"
+        },
+        {
+          "name": "emp_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "emp_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "project_id",
+          "type": "LONG",
+          "key": ""
+        },
+        {
+          "name": "task_id",
+          "type": "LONG",
+          "key": ""
+        },
+        {
+          "name": "project_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "task_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "time_category",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "resource_plan",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "monday_hours",
+          "type": "FLOAT",
+          "key": ""
+        },
+        {
+          "name": "tuesday_hours",
+          "type": "FLOAT",
+          "key": ""
+        },
+        {
+          "name": "wednesday_hours",
+          "type": "FLOAT",
+          "key": ""
+        },
+        {
+          "name": "thursady_hours",
+          "type": "FLOAT",
+          "key": ""
+        },
+        {
+          "name": "friday_hours",
+          "type": "FLOAT",
+          "key": ""
+        },
+        {
+          "name": "saturday_hours",
+          "type": "FLOAT",
+          "key": ""
+        },
+        {
+          "name": "sunday_hours",
+          "type": "FLOAT",
+          "key": ""
+        },
+        {
+          "name": "comments",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "submitted_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "week_start",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "week_end",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "timesheets",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "timesheet_id",
+          "type": "STRING",
+          "key": "UK"
+        },
+        {
+          "name": "week_start_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "week_end_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "employee_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "submitted_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "project_entry",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "project_id",
+          "type": "LONG",
+          "key": ""
+        },
+        {
+          "name": "project_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "rejection_reason",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "timesheet_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "task_entry",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "project_entry_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "attendance",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "employee_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "in_time",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "out_time",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "end_day",
+          "type": "BOOLEAN",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "clock_session",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "attendance_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "leave_request",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "employee_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "leave_type",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "leave_type_id",
+          "type": "LONG",
+          "key": ""
+        },
+        {
+          "name": "from_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "to_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "reason",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "leave_requests",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "employee_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "from_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "to_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "is_half_day",
+          "type": "BOOLEAN",
+          "key": ""
+        },
+        {
+          "name": "half_day_period",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "reason",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "reporting_manager_status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "hr_status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "total_days",
+          "type": "DOUBLE",
+          "key": ""
+        },
+        {
+          "name": "late_reason",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "created_date",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "reporting_manager_updated_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "hr_updated_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "reporting_manager_comment",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "hr_comment",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "leave_balance_deducted",
+          "type": "BOOLEAN",
+          "key": ""
+        },
+        {
+          "name": "leave_balance_recredited",
+          "type": "BOOLEAN",
+          "key": ""
+        },
+        {
+          "name": "lop_generated",
+          "type": "BOOLEAN",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "leave_document",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "leave_request_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    },
+    {
+      "name": "leave_manual_days",
+      "fields": [
+        {
+          "name": "leave_request_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "leave_type_id",
+          "type": "LONG",
+          "key": ""
+        },
+        {
+          "name": "days_allocated",
+          "type": "FLOAT",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "leave_selected_dates",
+      "fields": [
+        {
+          "name": "leave_request_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "selected_date",
+          "type": "DATE",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "leave_request_lop",
+      "fields": [
+        {
+          "name": "leave_request_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "leave_type_id",
+          "type": "LONG",
+          "key": ""
+        },
+        {
+          "name": "lop_days",
+          "type": "FLOAT",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "leave_types",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "description",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "default_days",
+          "type": "DOUBLE",
+          "key": ""
+        },
+        {
+          "name": "start_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "end_date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "leave_carried_forward",
+          "type": "BOOLEAN",
+          "key": ""
+        },
+        {
+          "name": "apply_to_all_employees",
+          "type": "BOOLEAN",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "leave_type_employee_ids",
+      "fields": [
+        {
+          "name": "leave_type_id",
+          "type": "LONG",
+          "key": "FK"
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "employee_leave_balances",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "leave_type",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "leave_type_id",
+          "type": "LONG",
+          "key": ""
+        },
+        {
+          "name": "remaining_days",
+          "type": "FLOAT",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "employee_monthly_lop",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        }
+      ]
+    },
+    {
+      "name": "overtime_requests",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "employee_id",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "employee_name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "start_time",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "end_time",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "project",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "notes",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "manager_status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "hr_status",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "manager_updated_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "hr_updated_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "comp_off_created",
+          "type": "BOOLEAN",
+          "key": ""
+        },
+        {
+          "name": "manager_comment",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "hr_comment",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "manager_employee_id",
+          "type": "STRING",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "holidays",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "key": ""
+        },
+        {
+          "name": "day",
+          "type": "STRING",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "employee_reminders",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "key": ""
+        },
+        {
+          "name": "day",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "time",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "level",
+          "type": "STRING",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "key": ""
+        },
+        {
+          "name": "last_executed_at",
+          "type": "DATETIME",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "name": "timesheets_notifications",
+      "fields": [
+        {
+          "name": "id",
+          "type": "LONG",
+          "key": "PK"
+        },
+        {
+          "name": "timesheet_id",
+          "type": "LONG",
+          "key": "FK"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source": "ourusers",
+      "type": "||--o{",
+      "target": "user_roles",
+      "label": "has"
+    },
+    {
+      "source": "role",
+      "type": "||--o{",
+      "target": "user_roles",
+      "label": "assigned via"
+    },
+    {
+      "source": "role",
+      "type": "||--o{",
+      "target": "role_action_mapping",
+      "label": "has"
+    },
+    {
+      "source": "action",
+      "type": "||--o{",
+      "target": "role_action_mapping",
+      "label": "belongs to"
+    },
+    {
+      "source": "ourusers",
+      "type": "||--o{",
+      "target": "user_action_mapping",
+      "label": "direct mappings"
+    },
+    {
+      "source": "role",
+      "type": "||--o{",
+      "target": "user_action_mapping",
+      "label": "scoped to"
+    },
+    {
+      "source": "action",
+      "type": "||--o{",
+      "target": "user_action_mapping",
+      "label": "grants"
+    },
+    {
+      "source": "ourusers",
+      "type": "||--||",
+      "target": "employee",
+      "label": "linked to"
+    },
+    {
+      "source": "employee",
+      "type": "||--||",
+      "target": "personal",
+      "label": "has"
+    },
+    {
+      "source": "employee",
+      "type": "||--||",
+      "target": "identification",
+      "label": "has"
+    },
+    {
+      "source": "employee",
+      "type": "||--||",
+      "target": "work",
+      "label": "has"
+    },
+    {
+      "source": "employee",
+      "type": "||--||",
+      "target": "contact",
+      "label": "has"
+    },
+    {
+      "source": "employee",
+      "type": "||--o|",
+      "target": "report",
+      "label": "has"
+    },
+    {
+      "source": "employee",
+      "type": "||--o{",
+      "target": "employee_document",
+      "label": "has"
+    },
+    {
+      "source": "projects",
+      "type": "||--o{",
+      "target": "assignments",
+      "label": "has"
+    },
+    {
+      "source": "projects",
+      "type": "||--o{",
+      "target": "tasks",
+      "label": "has"
+    },
+    {
+      "source": "timesheets",
+      "type": "||--o{",
+      "target": "project_entry",
+      "label": "contains"
+    },
+    {
+      "source": "project_entry",
+      "type": "||--o{",
+      "target": "task_entry",
+      "label": "contains"
+    },
+    {
+      "source": "timesheets",
+      "type": "||--o{",
+      "target": "timesheets_notifications",
+      "label": "triggers"
+    },
+    {
+      "source": "attendance",
+      "type": "||--o{",
+      "target": "clock_session",
+      "label": "has"
+    },
+    {
+      "source": "leave_requests",
+      "type": "||--o|",
+      "target": "leave_document",
+      "label": "has"
+    },
+    {
+      "source": "leave_requests",
+      "type": "||--o{",
+      "target": "leave_manual_days",
+      "label": "allocates"
+    },
+    {
+      "source": "leave_requests",
+      "type": "||--o{",
+      "target": "leave_selected_dates",
+      "label": "selects"
+    },
+    {
+      "source": "leave_requests",
+      "type": "||--o{",
+      "target": "leave_request_lop",
+      "label": "accrues"
+    },
+    {
+      "source": "leave_types",
+      "type": "||--o{",
+      "target": "leave_type_employee_ids",
+      "label": "scoped to"
+    }
+  ]
+}
